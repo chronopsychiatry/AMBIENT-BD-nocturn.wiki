@@ -25,10 +25,7 @@ Inputs:
 Outputs:
 - A data.frame containing the epoch data
 
-Details:
-`load_epochs` reads the epochs csv file to a dataframe, and adds a `night` column to group the data. Nights are defined as ranging from 12pm to 12pm on the next day
-- The 4th March 2025 at 12:30 will be classed as "night of the 2025-03-04"
-- The 5th March 2025 at 11:50 will be classed as "night of the 2025-03-04"
+A night column is added to the dataframe, similar to Sessions.
 
 ```r
 epochs <- load_epochs(epochs_file)
