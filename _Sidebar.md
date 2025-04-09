@@ -5,8 +5,8 @@
     * [Filtering and compliance](Filtering-and-Compliance)
     * [Visualisations](Visualisations)
 * Command-line
-    * [Loading data](Loading-data.md)
-    * [Filtering]()
+    * [Loading data](Loading-data)
+    * [Filtering](Filtering)
     * [Data tables]()
     * [Visualisations]()
     * [Example workflow]()
