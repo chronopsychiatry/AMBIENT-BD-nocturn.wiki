@@ -1,6 +1,6 @@
-[Home](./Home)
-* [Installation](./Installation)
+[Home](Home)
+* [Installation](Installation)
 * Application
-    * [Getting started](./Getting-started.md)
-    * [Filtering and compliance](./Filtering-and-Compliance.md)
-    * [Visualisations](./Visualisations.md)
+    * [Getting started](Getting-started)
+    * [Filtering and compliance](Filtering-and-Compliance)
+    * [Visualisations](Visualisations)
