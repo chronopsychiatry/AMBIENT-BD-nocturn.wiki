@@ -1,7 +1,7 @@
 ## Interactive interface
-The AmbientViewer app is currently under development. You can however run it locally by following these steps:
+The Ambient Viewer app is currently under development. You can however run it locally by following these steps:
 
-1. Clone the AmbientViewer repository
+1. Clone the Ambient Viewer repository
 ```
 git clone 
 ```
