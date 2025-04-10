@@ -1,0 +1,37 @@
+This short script imports session and epoch data, applies filtering and saves two figures in png format.
+
+```r
+library(tidyverse)
+library(AmbientViewer)
+
+# Load the data
+sessions <- load_sessions("path/to/sessions_reports.csv")
+epochs <- load_epochs("path/to/epoch_data.csv")
+
+# Filter the sessions
+filtered_sessions <- sessions %>%
+  remove_sessions_no_sleep() %>%
+  set_min_time_in_bed(2) %>%
+  set_session_start_time_range("20:00", "06:00")
+
+# Print the number of duplicate sessions
+print(paste0("There are ", nrow(get_non_complying_sessions(filtered_sessions)), " duplicate sessions."))
+
+# Filter epoch data based on the filtered sessions
+filtered_epochs <- filter_epochs_from_sessions(epochs, filtered_sessions)
+
+# Make a sleep clock plot
+clock_plot <- plot_sleep_clock(filtered_sessions)
+
+# Make a sleep spiral plot
+spiral_plot <- plot_sleep_spiral(filtered_epochs)
+
+# Save plots as png
+png("clock.png", width = 1600, height = 1200, res = 300)
+print(clock_plot)
+dev.off()
+
+png("spiral.png", width = 1600, height = 1200, res = 300)
+print(spiral_plot)
+dev.off()
+```
