@@ -10,6 +10,6 @@ To load the data, select the folder containing the sessions and epochs .csv file
 Once a folder has been selected, datasets can be selected from the drop-down menu. Selecting a dataset will load both the session and epoch data.
 
 ## Summary table
-Once data has been loaded, a summary table will be displayed at the top of the app, showing the subject and device IDs, number of sessions recorded, and average duration of the sessions (in hours).
+Once data has been loaded, a summary table will be displayed at the top of the app, showing the subject and device IDs, number of sessions recorded, average times at sleep onset and wakeup, and average duration of the sessions (in hours).
 
-![](./resources/AV_Summary_highlight.png)
+![Screen capture of the summary table in Ambient Viewer GUI](./resources/AV_Summary_highlight.png)

@@ -12,7 +12,6 @@ The sleep clock shows the time at sleep onset (purple lines) and wake-up (orange
 
 Original design by [Cathy Wyse](https://github.com/chronopsychiatry/Clock-Plots).
 
-
 ## Sleep Bubbles
 The sleep bubbles illustrate the duration of sleep over several days. Their colour changes from blue to green according to sleep duration, or grey if they correspond to a session of less than 6 or more than 9 hours of sleep. The grey area illustrate the 6-9 hour time window.
 
@@ -37,4 +36,4 @@ The Exclude Zero Values box can be checked to remove all 0 values from the plot.
 ## Epochs timeseries
 A plot showing the evolution of epoch variables over time (12pm to 12pm, next day). Similarly to the Sessions timeseries, the variable to plot can be selected using the Select Variable menu, and zero values can be removed by ticking the corresponding box. Each day included in the data will be plotted as a line of a different colour.
 
-![](./resources/Epochs_timeseries.png)
+![Ambient Viewer GUI showing an epochs timeseries plot with options](./resources/Epochs_timeseries.png)

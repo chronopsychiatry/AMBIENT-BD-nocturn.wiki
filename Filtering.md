@@ -30,6 +30,18 @@ Inputs:
 sessions <- set_session_start_time_range(sessions, from_time = "20:00", to_time = "06:00")
 ```
 
+### Filter sessions according to the time at sleep onset
+`set_session_start_time_range` removes all sessions where the time at sleep onset is not in the defined bounds.
+
+Inputs:
+- sessions: the sessions dataframe
+- from_time: lower bound for the time range (format HH:MM)
+- to_time: higher bound for the time range (format HH:MM)
+
+```r
+sessions <- set_session_sleep_onset_range(sessions, from_time = "20:00", to_time = "06:00")
+```
+
 ### Select specific subjects
 If the session data contains several subjects, they can be selected by ID using `select_subjects`.
 
