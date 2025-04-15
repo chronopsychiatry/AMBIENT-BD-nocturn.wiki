@@ -9,9 +9,9 @@ sessions <- load_sessions("path/to/sessions_reports.csv")
 epochs <- load_epochs("path/to/epoch_data.csv")
 
 # Filter the sessions
-filtered_sessions <- sessions %>%
-  remove_sessions_no_sleep() %>%
-  set_min_time_in_bed(2) %>%
+filtered_sessions <- sessions |>
+  remove_sessions_no_sleep() |>
+  set_min_time_in_bed(2) |>
   set_session_sleep_onset_range("20:00", "06:00")
 
 # Print the number of duplicate sessions
