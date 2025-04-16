@@ -14,6 +14,84 @@ The filtered data can be downloaded in .csv format by clicking the "Filtered Ses
 
 ![Ambient Viewer GUI with Data Export section highlighted](./resources/AV_DataExport_highlight.png)
 
+<details>
+<summary><b>Filtering on the command line</b></summary>
+
+### Remove sessions with no sleep
+
+`remove_sessions_no_sleep` removes all sessions where sleep_period is 0 (note that in the GUI, this is always applied).
+
+```r
+sessions <- remove_sessions_no_sleep(sessions)
+```
+
+### Filter sessions according to time spent in bed
+
+```r
+sessions <- set_min_time_in_bed(sessions, min_time_in_bed = 2)
+```
+
+Inputs:
+
+- sessions: the sessions dataframe
+- min_time_in_bed: the minimum time in bed (in hours) for the session to be kept
+
+### Filter sessions according to their start time
+
+```r
+sessions <- set_session_start_time_range(sessions, from_time = "20:00", to_time = "06:00")
+```
+
+Inputs:
+
+- sessions: the sessions dataframe
+- from_time: lower bound for the time range (format HH:MM)
+- to_time: higher bound for the time range (format HH:MM)
+
+### Filter sessions according to the time at sleep onset
+
+```r
+sessions <- set_session_sleep_onset_range(sessions, from_time = "20:00", to_time = "06:00")
+```
+
+Inputs:
+
+- sessions: the sessions dataframe
+- from_time: lower bound for the time range (format HH:MM)
+- to_time: higher bound for the time range (format HH:MM)
+
+### Select specific subjects
+
+```r
+sessions <- select_subjects(sessions, subject_ids = c("sub_01JNDH3Z5NP0PSV82NFBGPV31X", "sub_04TGSD8Q5NP0PSV82BHDSOO65Q"))
+```
+
+Inputs:
+
+- sessions: the sessions dataframe
+- subject_ids: either a single subject ID (e.g. "sub_01JNDH3Z5NP0PSV82NFBGPV31X") or a list of subject IDs
+
+### Select specific devices
+
+```r
+sessions <- select_devices(sessions, device_ids = c("VTGVSRTHCA", "VTUDPMSJFT"))
+```
+
+Inputs:
+
+- sessions: the sessions dataframe
+- device_ids: either a single device ID (e.g. "VTGVSRTHCA") or a list of device IDs
+
+## Filtering Epoch data
+
+Epoch data can be filtered to remove all sessions that are not present in the Sessions dataframe, using the `filter_epochs_from_sessions` function.
+
+```r
+epochs <- filter_epochs_from_sessions(epochs, sessions)
+```
+
+</details>
+
 ## Compliance
 
 The goal of the compliance section is to check if there are "duplicate sessions" in the data, i.e. multiple sessions on the same night. If there are duplicate sessions with the current filtering parameters, the "Compliance" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
@@ -38,3 +116,12 @@ The Compliance table will be automatically updated when filters are applied. Onc
 ![Compliance tab with no duplicate sessions](./resources/AV_Compliance_ok.png)
 
 Note that the compliance table is for information only. The presence of duplicate sessions will not prevent figure generation or data export.
+
+<details>
+<summary><b>Displaying the compliance table on the command line</b></summary>
+
+```r
+compliance_table <- get_non_complying_sessions(sessions)
+```
+
+</details>

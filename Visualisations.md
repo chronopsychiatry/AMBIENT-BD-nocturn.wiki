@@ -5,12 +5,30 @@ The sleep spiral shows the awake and sleep times over several nights. Each turn 
 
 Original design by [Cathy Wyse](https://github.com/chronopsychiatry/Sleep-Spirals).
 
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_sleep_spiral(epochs)
+```
+
+</details>
+
 ## Sleep Clock
 The sleep clock shows the time at sleep onset (purple lines) and wake-up (orange lines) to illustrate their variability.
 
 ![Example of a sleep clock plot](./resources/Sleep_clock.png)
 
 Original design by [Cathy Wyse](https://github.com/chronopsychiatry/Clock-Plots).
+
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_sleep_clock(sessions)
+```
+
+</details>
 
 ## Sleep Bubbles
 The sleep bubbles illustrate the duration of sleep over several days. Their colour changes from blue to green according to sleep duration, or grey if they correspond to a session of less than 6 or more than 9 hours of sleep. The grey area illustrate the 6-9 hour time window.
@@ -19,12 +37,31 @@ The sleep bubbles illustrate the duration of sleep over several days. Their colo
 
 Original design by [Cathy Wyse](https://github.com/chronopsychiatry/Clock-Plots).
 
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_sleep_bubbles(sessions)
+```
+
+</details>
+
 ## Sleep stages
 A stacked-bar histogram showing the proportion of time spent in the different sleep stages during sessions (data is not recorded outside sessions, and is therefore not included in this plot). The sleep stage classification is made by the Somnofy device, and is not edited by Ambient Viewer.
 
 ![Example of a sleep stages histogram](./resources/Sleep_stages.png)
 
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_sleep_stages(epochs)
+```
+
+</details>
+
 ## Session timeseries
+
 A plot showing the evolution of different session variables over days. The variable to be displayed can be selected using the Select Variable menu.
 
 Tip: typing keywords in the Select Variable menu will search matching variables.
@@ -33,7 +70,47 @@ The Exclude Zero Values box can be checked to remove all 0 values from the plot.
 
 ![Ambient Viewer view of a sessions timeseries plot with options](./resources/Sessions_timeseries.png)
 
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_timeseries_sessions(sessions)
+```
+
+</details>
+
 ## Epochs timeseries
+
 A plot showing the evolution of epoch variables over time (12pm to 12pm, next day). Similarly to the Sessions timeseries, the variable to plot can be selected using the Select Variable menu, and zero values can be removed by ticking the corresponding box. Each day included in the data will be plotted as a line of a different colour.
 
 ![Ambient Viewer GUI showing an epochs timeseries plot with options](./resources/Epochs_timeseries.png)
+
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_timeseries(epochs)
+```
+
+</details>
+
+## Notes on generating the plots on the command line
+
+All plot functions return a plot object which can be further edited, and which must be printed to display the plot.
+
+For example, this code snippet imports session data, plots a sleep clock and changes the plot title:
+
+```r
+sessions <- load_sessions("path/to/sessions.csv")
+plot <- plot_sleep_clock(sessions) +
+  ggplot2::ggtitle("Sleep onset and wake times") +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(
+      hjust = 0.5,
+      face = "bold",
+      size = 24
+    )
+  )
+
+print(plot)
+```
