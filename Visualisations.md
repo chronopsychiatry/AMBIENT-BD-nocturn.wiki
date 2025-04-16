@@ -1,4 +1,5 @@
 ## Sleep Spiral
+
 The sleep spiral shows the awake and sleep times over several nights. Each turn of the spiral corresponds to 24 hours, with awake time shown in orange, and the different sleep phases in shades of purple.
 
 ![Example of a sleep spiral plot](./resources/Sleep_spiral.png)
@@ -15,6 +16,7 @@ plot <- plot_sleep_spiral(epochs)
 </details>
 
 ## Sleep Clock
+
 The sleep clock shows the time at sleep onset (purple lines) and wake-up (orange lines) to illustrate their variability.
 
 ![Example of a sleep clock plot](./resources/Sleep_clock.png)
@@ -31,6 +33,7 @@ plot <- plot_sleep_clock(sessions)
 </details>
 
 ## Sleep Bubbles
+
 The sleep bubbles illustrate the duration of sleep over several days. Their colour changes from blue to green according to sleep duration, or grey if they correspond to a session of less than 6 or more than 9 hours of sleep. The grey area illustrate the 6-9 hour time window.
 
 ![Example of a sleep bubbles plot](./resources/Sleep_bubbles.png)
@@ -47,6 +50,7 @@ plot <- plot_sleep_bubbles(sessions)
 </details>
 
 ## Sleep stages
+
 A stacked-bar histogram showing the proportion of time spent in the different sleep stages during sessions (data is not recorded outside sessions, and is therefore not included in this plot). The sleep stage classification is made by the Somnofy device, and is not edited by Ambient Viewer.
 
 ![Example of a sleep stages histogram](./resources/Sleep_stages.png)
