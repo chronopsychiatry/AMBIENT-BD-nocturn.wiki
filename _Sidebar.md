@@ -5,4 +5,4 @@
 * [Filtering and compliance](Filtering-and-Compliance)
 * [Visualisations](Visualisations)
 * [Handling time data](Handling-time-data)
-* [Example script](Example-workflow)
+* [Example script](Example-script)
