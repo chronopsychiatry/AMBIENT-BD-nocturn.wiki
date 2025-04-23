@@ -1,24 +1,19 @@
-## Interactive interface
-The Ambient Viewer app is currently under development. You can however run it locally by following these steps:
+1. Install the AmbientViewer package
 
-1. Clone the Ambient Viewer repository
-```
-git clone 
+```r
+devtools::install_github("Chronopsychiatry/AmbientViewer", force = TRUE)
 ```
 
-2. In R, from the cloned repository, load the shiny library and start the app
-``` r
-setwd("AmbientViewer")  # Replace with the path to the cloned repository
-library(shiny)
-runApp("app")
+2. Load the library
+
+```r
+library(AmbientViewer)
 ```
 
-## Command line interface
-AmbientViewer functions can be used in R to manipulate sessions and epochs data and generate the same plots as in the interactive version.
+3. Start the application (will open in a web browser window)
 
-It can be installed using `pak`:
-
-``` r
-install.packages("pak")
-pak::pkg_install("chronopsychiatry/AmbientViewer")
+```r
+ambient_viewer()
 ```
+
+4. Alternatively, AmbientViewer functions can be used in R scripts after the library has been loaded (see the [Example script](Example_script)).

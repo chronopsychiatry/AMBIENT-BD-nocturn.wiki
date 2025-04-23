@@ -10,7 +10,7 @@ The filtering panel allows to set the following filters:
 
 Whenever a filter is changed, all data tables and figures will be automatically updated. Moreover, filtering sessions will automatically remove epoch data associated with these sessions.
 
-The filtered data can be downloaded in .csv format by clicking the "Filtered Sessions" and "Filtered Epochs" buttons in the Data Export section.
+The filtered data can be downloaded in .csv format by clicking the "Download Sessions" and "Download Epochs" buttons in the Data Export section.
 
 ![Ambient Viewer GUI with Data Export section highlighted](./resources/AV_DataExport_highlight.png)
 
@@ -82,7 +82,7 @@ Inputs:
 - sessions: the sessions dataframe
 - device_ids: either a single device ID (e.g. "VTGVSRTHCA") or a list of device IDs
 
-## Filtering Epoch data
+## Filter Epoch data
 
 Epoch data can be filtered to remove all sessions that are not present in the Sessions dataframe, using the `filter_epochs_from_sessions` function.
 
@@ -105,6 +105,8 @@ The Compliance table contains the following columns:
   - The 4th March 2025 at 12:30 will be classed as "night of the 2025-03-04"
   - The 5th March 2025 at 11:50 will be classed as "night of the 2025-03-04"
 - start_time: the starting time of the sessions
+- sleep_onset: the time at sleep onset
+- wakeup_time: the time at wakeup
 - end_time: the end time of the session
 - session_duration_h: the duration of the session, in hours
 - time_in_bed_h: the time spent in bed during the session, in hours

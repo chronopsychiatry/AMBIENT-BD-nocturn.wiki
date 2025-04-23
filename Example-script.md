@@ -1,7 +1,6 @@
 This short script imports session and epoch data, applies filtering and saves two figures in png format.
 
 ```r
-library(tidyverse)
 library(AmbientViewer)
 
 # Load the data
