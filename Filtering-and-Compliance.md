@@ -92,7 +92,7 @@ epochs <- filter_epochs_from_sessions(epochs, sessions)
 
 </details>
 
-## Compliance
+## Compliance tab
 
 The goal of the compliance section is to check if there are "duplicate sessions" in the data, i.e. multiple sessions on the same night. If there are duplicate sessions with the current filtering parameters, the "Compliance" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
 
@@ -111,7 +111,7 @@ The Compliance table contains the following columns:
 - session_duration_h: the duration of the session, in hours
 - time_in_bed_h: the time spent in bed during the session, in hours
 
-The Compliance table can be downloaded in .csv format by clicking on the "Download" button under the table.
+Non-complying sessions can be downloaded in .csv format by clicking on the "Download" button under the table.
 
 The Compliance table will be automatically updated when filters are applied. Once all duplicates have been removed, the tab title will no longer be red, and the table will be replaced by the mention "There are no duplicate sessions on the same night".
 
@@ -124,6 +124,23 @@ Note that the compliance table is for information only. The presence of duplicat
 
 ```r
 compliance_table <- get_non_complying_sessions(sessions)
+```
+
+</details>
+
+## Filtering tab
+
+The filtering tab lets users keep track of the sessions removed by the filtering process.
+
+Note: removed sessions do not include sessions outside the set "date range".
+
+All removed sessions can be downloaded in .csv format using the "Download" button under the table.
+
+<details>
+<summary><b>Displaying the filtering table on the command line</b></summary>
+
+```r
+filtering_table <- get_removed_sessions(sessions, filtered_sessions)
 ```
 
 </details>
