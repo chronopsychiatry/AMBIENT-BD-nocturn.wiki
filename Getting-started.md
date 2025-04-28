@@ -50,7 +50,7 @@ A night column is added to the dataframe, similar to Sessions.
 
 </details>
 
-## Summary table
+## Summary tables
 
 Once data has been loaded, a summary table will be displayed at the top of the app, showing the subject and device IDs, number of sessions recorded, average times at sleep onset and wakeup, and average duration of the sessions (in hours).
 
@@ -65,3 +65,19 @@ epochs_summary <- get_epochs_summary(epochs)
 ```
 
 </details>
+
+## Example data
+
+The Ambient Viewer package includes example session and epoch data. Once the library is loaded, they can be accessed via the `example_sessions` and `example_epochs` variables.
+
+```r
+sessions_summary <- get_sessions_summary(example_sessions)
+epochs_summary <- get_epochs_summary(example_epochs)
+```
+
+If you want to use the example data in the Ambient Viewer app, you will need to save them as csv first. This can be done in R:
+
+```r
+write.csv(example_sessions, "path/to/save/sessions.csv", row.names = FALSE)
+write.csv(example_epochs, "path/to/save/epochs.csv", row_names = FALSE)
+```

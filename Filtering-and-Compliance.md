@@ -96,7 +96,7 @@ epochs <- filter_epochs_from_sessions(epochs, sessions)
 
 The goal of the compliance section is to check if there are "duplicate sessions" in the data, i.e. multiple sessions on the same night. If there are duplicate sessions with the current filtering parameters, the "Compliance" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
 
-![Compliance table with no filters applied on the data](./resources/AV_Compliance_no_filter_highlight.png)
+![Compliance table with no filters applied on the data](./resources/AV_Compliance_no_filter.png)
 
 The Compliance table contains the following columns:
 
@@ -111,7 +111,7 @@ The Compliance table contains the following columns:
 - session_duration_h: the duration of the session, in hours
 - time_in_bed_h: the time spent in bed during the session, in hours
 
-Non-complying sessions can be downloaded in .csv format by clicking on the "Download" button under the table.
+Non-complying sessions can be downloaded in .csv format by clicking on the "Download" button under the table (this will download the complete session information for non-complying sessions with all columns included).
 
 The Compliance table will be automatically updated when filters are applied. Once all duplicates have been removed, the tab title will no longer be red, and the table will be replaced by the mention "There are no duplicate sessions on the same night".
 
@@ -132,9 +132,11 @@ compliance_table <- get_non_complying_sessions(sessions)
 
 The filtering tab lets users keep track of the sessions removed by the filtering process.
 
+![Filtering tab with 3 sessions removed](./resources/AV_filtering_table.png)
+
 Note: removed sessions do not include sessions outside the set "date range".
 
-All removed sessions can be downloaded in .csv format using the "Download" button under the table.
+All removed sessions can be downloaded in .csv format using the "Download" button under the table (this will download the complete sessions information for removed sessions with all columns included).
 
 <details>
 <summary><b>Displaying the filtering table on the command line</b></summary>

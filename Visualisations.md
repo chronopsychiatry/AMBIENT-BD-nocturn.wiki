@@ -78,7 +78,7 @@ The Exclude Zero Values box can be checked to remove all 0 values from the plot.
 <summary><b>Command line</b></summary>
 
 ```r
-plot <- plot_timeseries_sessions(sessions)
+plot <- plot_timeseries_sessions(sessions, variable = "temperature_filtered_mean", exclude_zero = FALSE)
 ```
 
 </details>
@@ -93,7 +93,7 @@ A plot showing the evolution of epoch variables over time (12pm to 12pm, next da
 <summary><b>Command line</b></summary>
 
 ```r
-plot <- plot_timeseries(epochs)
+plot <- plot_timeseries(epochs, variable = "temperature_ambient_mean", exclude_zero = TRUE)
 ```
 
 </details>

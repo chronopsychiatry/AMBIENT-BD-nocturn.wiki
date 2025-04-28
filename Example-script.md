@@ -1,5 +1,12 @@
 This short script imports session and epoch data, applies filtering and saves two figures in png format.
 
+If you do not have data available, you can use the script with pre-loaded example data. To do so, replace the lines under `# Load the data` by:
+
+```r
+sessions <- example_sessions
+epochs <- example_epochs
+```
+
 ```r
 library(AmbientViewer)
 
