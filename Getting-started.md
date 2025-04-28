@@ -79,5 +79,5 @@ If you want to use the example data in the Ambient Viewer app, you will need to 
 
 ```r
 write.csv(example_sessions, "path/to/save/sessions.csv", row.names = FALSE)
-write.csv(example_epochs, "path/to/save/epochs.csv", row_names = FALSE)
+write.csv(example_epochs, "path/to/save/epochs.csv", row.names = FALSE)
 ```
