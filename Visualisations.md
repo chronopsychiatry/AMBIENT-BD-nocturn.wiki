@@ -64,6 +64,21 @@ plot <- plot_sleep_stages(epochs)
 
 </details>
 
+## Hypnogram
+
+A hypnogram showing the different sleep phases over time.
+
+![Example of a hypnogram](./resources/Hypnogram.png)
+
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+plot <- plot_hypnogram(epochs)
+```
+
+</details>
+
 ## Session timeseries
 
 A plot showing the evolution of different session variables over days. The variable to be displayed can be selected using the Select Variable menu.
