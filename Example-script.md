@@ -33,11 +33,6 @@ clock_plot <- plot_sleep_clock(filtered_sessions)
 spiral_plot <- plot_sleep_spiral(filtered_epochs)
 
 # Save plots as png
-png("clock.png", width = 1600, height = 1200, res = 300)
-print(clock_plot)
-dev.off()
-
-png("spiral.png", width = 1600, height = 1200, res = 300)
-print(spiral_plot)
-dev.off()
+ggplot2::ggsave(filename = "clock.png", plot = clock_plot, device = "png", bg = "white")
+ggplot2::ggsave(filename = "spiral.png", plot = spiral_plot, device = "png", bg = "white")
 ```
