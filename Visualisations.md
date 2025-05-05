@@ -17,7 +17,7 @@ plot <- plot_sleep_spiral(epochs)
 
 ## Sleep Clock
 
-The sleep clock shows the time at sleep onset (purple lines) and wake-up (orange lines) to illustrate their variability.
+The sleep clock shows the time at sleep onset (purple lines) and wake-up (orange lines) to illustrate their variability. The length of the clock arms varies with the date of the sessions, and the curved lines highlight the session lengths.
 
 ![Example of a sleep clock plot](./resources/Sleep_clock.png)
 
@@ -28,6 +28,32 @@ Original design by [Cathy Wyse](https://github.com/chronopsychiatry/Clock-Plots)
 
 ```r
 plot <- plot_sleep_clock(sessions)
+```
+
+</details>
+
+## Sleep onset & Wakeup
+
+The average sleep onset and wakeup times graph shows the average times at which the subject feel asleep and woke up, averaged either:
+
+- Night by night (in that case the value is expected to be the result of a single sleep session)
+- By day of the week (Monday to Sunday)
+- By week vs. weekend
+
+![Example of a Sleep onset & wakeup plot](./resources/Bedtime_waketime.png)
+
+<details>
+<summary><b>Command line</b></summary>
+
+```r
+# Group by night
+plot <- plot_bedtimes_waketimes(sessions, groupby = "night")
+
+# Group by day of the week
+plot <- plot_bedtimes_waketimes(sessions, groupby = "weekday")
+
+# Group by week/weekend
+plot <- plot_bedtimes_waketimes(sessions, groupby = "workday")
 ```
 
 </details>
