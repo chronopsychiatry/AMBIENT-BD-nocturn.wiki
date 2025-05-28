@@ -4,6 +4,7 @@
 * Data Input
   * [Getting started](Getting-started)
   * [Adjusting to different column names](Adjusting-column-names)
+  * [Using GGIR data](Using-GGIR-data)
 * Sanity checks
   * [Filtering and compliance](Filtering-and-Compliance)
   * [Annotations](Annotations)

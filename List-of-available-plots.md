@@ -75,21 +75,6 @@ plot <- plot_sleep_bubbles(sessions)
 
 </details>
 
-## Sleep stages
-
-A stacked-bar histogram showing the proportion of time spent in the different sleep stages during sessions (data is not recorded outside sessions, and is therefore not included in this plot). The sleep stage classification is made by the Somnofy device, and is not edited by Ambient Viewer.
-
-![Example of a sleep stages histogram](./resources/Sleep_stages.png)
-
-<details>
-<summary><b>Command line</b></summary>
-
-```r
-plot <- plot_sleep_stages(epochs)
-```
-
-</details>
-
 ## Hypnogram
 
 A hypnogram showing the different sleep phases over time.
