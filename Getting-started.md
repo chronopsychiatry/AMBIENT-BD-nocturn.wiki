@@ -1,6 +1,6 @@
 ## Data import
 
-Data can be loaded into AmbientViewer using the "Import Data" section:
+Data can be loaded into nocturn using the "Import Data" section:
 
 ![nocturn GUI with Data Import section selected](./resources/nocturn_import_data.png)
 
@@ -25,7 +25,7 @@ Make sure column names are consistent across all imported files! Inconsistent co
 
 ## Example data
 
-The Ambient Viewer package includes example session and epoch data. Click on the "Load Example Data" button to load them.
+The nocturn package includes example session and epoch data. Click on the "Load Example Data" button to load them.
 
 <details>
 <summary><b>Loading data in scripts</b></summary>
@@ -83,7 +83,7 @@ example_epochs
 
 Once data has been loaded, a summary table will be displayed at the top of the app, showing the number of sessions recorded, average times at sleep onset and wakeup, average time spent in bed, and sleep efficiency (if any information is not available, NA will be shown). A similar table will be shown for epochs.
 
-![Screen capture of the summary table in Ambient Viewer GUI](./resources/Summary_tables.png)
+![Screen capture of the summary table in nocturn GUI](./resources/Summary_tables.png)
 
 <details>
 <summary><b>Displaying the summary tables in scripts</b></summary>
