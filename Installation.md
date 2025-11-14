@@ -6,7 +6,7 @@ Ambient Viewer can be used in three different ways:
 
 ## Online
 
-In your web-browser, open [Ambient Viewer](https://shinyserver.bio.ed.ac.uk/app/07_ambientviewer-app).
+In your web-browser, open [Ambient Viewer](ambientviewer.bio.ed.ac.uk).
 
 The app is kept up-to-date with the latest github version.
 

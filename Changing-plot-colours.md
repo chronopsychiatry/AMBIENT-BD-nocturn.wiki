@@ -1,4 +1,4 @@
-Most plots in Ambient Viewer have a "Colour by" drop-down menu. You can use it to change the colormap for the current plot, for example to show the manual annotations from the [Annotation tab](Annotations).
+Most plots in nocturn have a "Colour by" drop-down menu. You can use it to change the colormap for the current plot, for example to show the manual annotations from the [Annotation tab](Annotations).
 
 ![Sleep clock coloured according to custom annotations](./resources/Sleep_clock_annotation.png)
 
@@ -7,7 +7,7 @@ You can also colour the plot according to other columns in the data.
 ![Sleep clock coloured according to is_workday](./resources/Sleep_clock_is_workday.png)
 
 <details>
-<summary><b>Changing plot colours on the command line</b></summary>
+<summary><b>Changing plot colours in scripts</b></summary>
 
 The following plotting functions can take a `color_by` argument:
 

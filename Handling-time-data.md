@@ -30,3 +30,5 @@ max_time(time_vector)
 
 #> "03:00"
 ```
+
+For more time-related utility functions in nocturn, please refer to the [Package manual](https://github.com/chronopsychiatry/AMBIENT-BD-nocturn/tree/main/Package_manuals).

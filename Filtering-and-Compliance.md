@@ -10,12 +10,12 @@ The filtering panel allows to set the following filters:
 
 Whenever a filter is changed, all data tables and figures will be automatically updated. Moreover, filtering sessions will automatically remove epoch data associated with these sessions.
 
-The filtered data can be downloaded in .csv format by clicking the "Download Sessions" and "Download Epochs" buttons in the Data Export section.
+The filtered data can be downloaded in .csv format by clicking the "Download Sessions" and "Download Epochs" buttons in the Export Data section.
 
-![Ambient Viewer GUI with Data Export section highlighted](./resources/AV_DataExport_highlight.png)
+![nocturn GUI with Data Export section highlighted](./resources/nocturn_export_data.png)
 
 <details>
-<summary><b>Filtering on the command line</b></summary>
+<summary><b>Filtering in scripts</b></summary>
 
 ### Remove sessions with no sleep
 
@@ -90,37 +90,39 @@ Epoch data can be filtered to remove all sessions that are not present in the Se
 epochs <- filter_epochs_from_sessions(epochs, sessions)
 ```
 
+This requires the `session_id` column of the epoch data to be set to match with the `id` column of the session data.
+
 </details>
 
 ## Compliance tab
 
-The goal of the compliance section is to check if there are "duplicate sessions" in the data, i.e. multiple sessions on the same night. If there are duplicate sessions with the current filtering parameters, the "Compliance" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
+The goal of the compliance section is to check if there are "duplicate sessions" in the data, i.e. multiple sessions on the same night for the same subject. If there are duplicate sessions with the current filtering parameters, the "Compliance" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
 
-![Compliance table with no filters applied on the data](./resources/AV_Compliance_no_filter.png)
+![Compliance table with no filters applied on the data](./resources/Compliance_no_filter.png)
 
 The Compliance table contains the following columns:
 
 - id: the session ID
+- subject_id: the subject ID
 - night: the night of the session. Nights are defined as ranging from 12pm to 12pm on the next day
   - The 4th March 2025 at 12:30 will be classed as "night of the 2025-03-04"
   - The 5th March 2025 at 11:50 will be classed as "night of the 2025-03-04"
-- start_time: the starting time of the sessions
+- start: the starting time of the sessions
 - sleep_onset: the time at sleep onset
-- wakeup_time: the time at wakeup
-- end_time: the end time of the session
+- wakeup: the time at wakeup
+- end: the end time of the session
 - session_duration_h: the duration of the session, in hours
 - time_in_bed_h: the time spent in bed during the session, in hours
+- annotation: any manual annotations on the session
 
-Non-complying sessions can be downloaded in .csv format by clicking on the "Download" button under the table (this will download the complete session information for non-complying sessions with all columns included).
+Non-complying sessions can be downloaded in .csv format by clicking the "Download" button under the table (this will download the complete session information for non-complying sessions with all columns included).
 
 The Compliance table will be automatically updated when filters are applied. Once all duplicates have been removed, the tab title will no longer be red, and the table will be replaced by the mention "There are no duplicate sessions on the same night".
-
-![Compliance tab with no duplicate sessions](./resources/AV_Compliance_ok.png)
 
 Note that the compliance table is for information only. The presence of duplicate sessions will not prevent figure generation or data export.
 
 <details>
-<summary><b>Displaying the compliance table on the command line</b></summary>
+<summary><b>Displaying the compliance table in scripts</b></summary>
 
 ```r
 compliance_table <- get_non_complying_sessions(sessions)
@@ -132,17 +134,18 @@ compliance_table <- get_non_complying_sessions(sessions)
 
 The filtering tab lets users keep track of the sessions removed by the filtering process.
 
-![Filtering tab with 3 sessions removed](./resources/AV_filtering_table.png)
+![Filtering tab with 3 sessions removed](./resources/Filtering_table.png)
 
-Note: removed sessions do not include sessions outside the set "date range".
+The `filters` column shows which filters resulted in a particular session being removed. The "filters to display" drop-down menu allows to see which sessions were removed by different filters.
 
 All removed sessions can be downloaded in .csv format using the "Download" button under the table (this will download the complete sessions information for removed sessions with all columns included).
 
 <details>
-<summary><b>Displaying the filtering table on the command line</b></summary>
+<summary><b>Displaying the filtering table in scripts</b></summary>
 
 ```r
-filtering_table <- get_removed_sessions(sessions, filtered_sessions)
+filtered_sessions <- set_session_start_time_range(example_sessions, "22:00", "06:00")
+removed_sessions <- get_removed_sessions(example_sessions, filtered_sessions)
 ```
 
 </details>

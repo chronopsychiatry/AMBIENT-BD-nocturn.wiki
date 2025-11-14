@@ -8,7 +8,7 @@ epochs <- example_epochs
 ```
 
 ```r
-library(AmbientViewer)
+library(nocturn)
 
 # Load the data
 sessions <- load_sessions("path/to/sessions_reports.csv")
@@ -23,7 +23,7 @@ filtered_sessions <- sessions |>
 # Print the number of duplicate sessions
 print(paste0("There are ", nrow(get_non_complying_sessions(filtered_sessions)), " duplicate sessions."))
 
-# Filter epoch data based on the filtered sessions
+# Filter epoch data based on the filtered sessions (required the `session_id` column in epochs)
 filtered_epochs <- filter_epochs_from_sessions(epochs, filtered_sessions)
 
 # Make a sleep clock plot

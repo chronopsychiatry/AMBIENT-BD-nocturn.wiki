@@ -1,5 +1,5 @@
-Welcome to the AmbientViewer wiki!
+Welcome to the nocturn wiki!
 
-Ambient Viewer is an R package and online app that allows loading, filtering and visualising data from [Somnofy devices (VitalThings)](https://vitalthings.com/en/products/somnofy/).
+nocturn is an R package and online app that allows loading, filtering and visualising sleep data.
 
-The easiest way to use Ambient Viewer is to [access it online](https://shinyserver.bio.ed.ac.uk/app/07_ambientviewer-app).
+The easiest way to use nocturn is to [access it online](ambientviewer.bio.ed.ac.uk).
