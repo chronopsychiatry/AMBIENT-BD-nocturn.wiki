@@ -9,19 +9,9 @@ Two types of data tables can be loaded in nocturn: "Session" and "Epoch" data.
 - Session data should contain one row per sleep session, with measurements such as the time at sleep onset and time at wakeup
 - Epoch data should contain timestamped epochs, as well as sleep stage annotations for each epoch
 
-Data can either be loaded as single files, or in "batch mode" to load several files (from the same folder) and concatenate their contents into a single table.
+If multiple files are selected at once, they will be concatenated into a single Sessions or Epochs table.
 
-### Batch upload
-
-- Select the "Batch upload" option in the data import menu
-- Click "Browse..." and select the folder from which to import files
-    - All files need to be in the same folder; sub-folders are not taken into account
-- Optional: enter a filename pattern to match. For example:
-    - `.csv` will only import csv files
-    - `sessions` will only import files that have "sessions" in their name
-- Click on "Load Session/Epoch data" to start the upload
-
-Make sure column names are consistent across all imported files! Inconsistent column names can make the upload fail, or produce unexpected results.
+⚠ When selecting multiple files, make sure column names are consistent across all imported files! Inconsistent column names can make the upload fail, or produce unexpected results.
 
 ## Example data
 
