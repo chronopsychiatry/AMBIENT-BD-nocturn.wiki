@@ -21,10 +21,24 @@ get_colnames(example_sessions)
 ```
 
 List of column names used in nocturn functions:
+
 | Column name | Description |
 | ----------- | ----------- |
 | id          | Unique ID for each session |
-... to be updated
+| subject_id  | Unique ID for each subject |
+| sex         | Sex of the subject         |
+| birth_year  | Birth year of the subject  |
+| device_id   | Unique ID for the recording device |
+| session_start | Start time of the sleep session (time at which the subject got in bed) |
+| session_end   | End time of the sleep session (time at which the subject got out of bed) |
+| time_at_sleep_onset | Time at which the subject fell asleep |
+| time_at_midsleep | Mid-point between sleep onset and wakeup |
+| time_at wakeup | Time at which the subject woke up |
+| sleep_onset_latency | Time between getting in bed and falling asleep |
+| sleep_period | Time between sleep onset and final wakeup |
+| time_in_bed | Time between getting in bed and getting out of bed |
+| is_workday | Logical (True/False or 0/1) indicating whether the session took place on a workday |
+| night | Date of the night during which the sleep session took place (a sleep session that spans two days is recorded as belonging to the earlier one) |
 
 Column names can be set with `set_colnames`.
 
