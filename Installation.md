@@ -6,7 +6,7 @@ nocturn can be used in three different ways:
 
 ## Online
 
-In your web-browser, open [nocturn](ambientviewer.bio.ed.ac.uk).
+In your web-browser, open [nocturn](https://shinyserver.bio.ed.ac.uk/app/07_nocturn_app).
 
 The app is kept up-to-date with the latest github version.
 
@@ -19,7 +19,7 @@ Updates must be done manually by repeating this installation process.
 1. Install the nocturn package
 
 ```r
-devtools::install_github("Chronopsychiatry/AMBIENT-BD-nocturn", force = TRUE)
+devtools::install_github("Chronopsychiatry/AMBIENT-BD-nocturn", dependencies = TRUE, force = TRUE)
 ```
 
 2. Load the library
@@ -31,10 +31,10 @@ library(nocturn)
 3. Start the application (will open in a web browser window)
 
 ```r
-ambient_viewer()
+nocturn()
 ```
 
-4. Alternatively, nocturn functions can be used in R scripts after the library has been loaded (see the [Example script](Example_script)).
+4. Alternatively, nocturn functions can be used in R scripts after the library has been loaded. See the [Example script](Example_script) and [package manual](https://github.com/chronopsychiatry/AMBIENT-BD-nocturn/tree/main/Package_manuals).
 
 ## R package
 
@@ -47,3 +47,5 @@ To update the package, run:
 ```r
 devtools::install_github("Chronopsychiatry/AMBIENT-BD-nocturn", force = TRUE)
 ```
+
+See also the [Example script](Example_script) for an example of how to use nocturn functions.

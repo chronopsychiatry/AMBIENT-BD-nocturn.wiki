@@ -1,12 +1,5 @@
 This short script imports session and epoch data, applies filtering and saves two figures in png format.
 
-If you do not have data available, you can use the script with pre-loaded example data. To do so, replace the lines under `# Load the data` by:
-
-```r
-sessions <- example_sessions
-epochs <- example_epochs
-```
-
 ```r
 library(nocturn)
 
@@ -23,7 +16,7 @@ filtered_sessions <- sessions |>
 # Print the number of duplicate sessions
 print(paste0("There are ", nrow(get_non_complying_sessions(filtered_sessions)), " duplicate sessions."))
 
-# Filter epoch data based on the filtered sessions (required the `session_id` column in epochs)
+# Filter epoch data based on the filtered sessions (requires the `session_id` column in epochs)
 filtered_epochs <- filter_epochs_from_sessions(epochs, filtered_sessions)
 
 # Make a sleep clock plot
@@ -35,4 +28,11 @@ spiral_plot <- plot_sleep_spiral(filtered_epochs)
 # Save plots as png
 ggplot2::ggsave(filename = "clock.png", plot = clock_plot, device = "png", bg = "white")
 ggplot2::ggsave(filename = "spiral.png", plot = spiral_plot, device = "png", bg = "white")
+```
+
+If you do not have data available, you can use the script with pre-loaded example data. To do so, replace the lines under `# Load the data` by:
+
+```r
+sessions <- example_sessions
+epochs <- example_epochs
 ```
