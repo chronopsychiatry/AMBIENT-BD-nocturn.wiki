@@ -20,6 +20,12 @@ After importing session or epoch data with nocturn, current column names can be 
 get_colnames(example_sessions)
 ```
 
+List of column names used in nocturn functions:
+| Column name | Description |
+| ----------- | ----------- |
+| id          | Unique ID for each session |
+... to be updated
+
 Column names can be set with `set_colnames`.
 
 ```r
