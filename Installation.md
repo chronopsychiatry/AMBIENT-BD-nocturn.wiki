@@ -19,7 +19,7 @@ Updates must be done manually by repeating this installation process.
 1. Install the nocturn package
 
 ```r
-devtools::install_github("Chronopsychiatry/AMBIENT-BD-nocturn", dependencies = TRUE, force = TRUE)
+install_package("nocturn")
 ```
 
 2. Load the library
@@ -38,14 +38,8 @@ nocturn()
 
 ## R package
 
-Follow the steps to install the package as listed above. Once you have loaded the library, you will have access to nocturn R functions. A list of available functions is available in the [package manual](https://github.com/chronopsychiatry/AMBIENT-BD-nocturn/tree/main/Package_manuals) (choose the manual that corresponds to your version).
+Follow the steps to install the package from CRAN, as listed above. Once you have loaded the library, you will have access to nocturn R functions. A list of available functions is available in the [package manual](https://github.com/chronopsychiatry/AMBIENT-BD-nocturn/tree/main/Package_manuals) (choose the manual that corresponds to your version).
 
 If you are not sure which version of nocturn you have installed, run (in R) `packageVersion("nocturn")`.
-
-To update the package, run:
-
-```r
-devtools::install_github("Chronopsychiatry/AMBIENT-BD-nocturn", force = TRUE)
-```
 
 See also the [Example script](Example_script) for an example of how to use nocturn functions.
