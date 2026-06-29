@@ -10,15 +10,15 @@ The currently loaded sessions are displayed in the left-hand panel, under "Loade
 
 To load other datasets to compare, click on "Browse" under "Add Sessions". If multiple files are selected at once, they will be concatenated into the same dataset. Each time "Browse" is clicked and a file selected, that file will be added to the list of loaded sessions. There is no limit on the number of loaded datasets.
 
-![The Loaded Sessions section with 3 datasets loaded: Somnofy, Axivity and Diary](Loaded_sessions.png)
+![The Loaded Sessions section with 3 datasets loaded: Somnofy, Axivity and Diary](./resources/Loaded_sessions.png)
 
 ## Managing loaded sessions
 
 In the loaded sessions list, 3 actions are available for each dataset:
 
-- Renaming: edit the name in the text box under "Name", and press `Enter` to validate. The dataset names will be used in the tables and figure legends
-- Setting column names: similar to the main app, column names can be set for each dataset individually. See [Adjusting to different column names](Adjusting-column-names) for more details.
-- Clear: remove the dataset from the list of loaded sessions
+- **Rename**: edit the name in the text box under "Name", and press `Enter` to validate. The dataset names will be used in the tables and figure legends
+- **Set column names**: similar to the main app, column names can be set for each dataset individually. See [Adjusting to different column names](Adjusting-column-names) for more details.
+- **Clear**: remove the dataset from the list of loaded sessions
 
 ## Filtering
 
