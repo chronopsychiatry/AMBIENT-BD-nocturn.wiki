@@ -11,6 +11,8 @@
 * Visualisations
   * [List of available plots](List-of-available-plots)
   * [Changing plot colours](Changing-plot-colours)
+* Comparison
+  * [Using the Comparison tool](Using-comparison-tool)
 * Scripts
   * [Handling time data](Handling-time-data)
   * [Example script](Example-script)
