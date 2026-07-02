@@ -30,6 +30,13 @@ Note: this only works if a "main dataset" has been loaded ("Import Data" tab).
 
 In the top part of the main app area, tables show summary statistics for each loaded dataset.
 
+The "Bland-Altman statistics" table shows mean differences (+/- 95% confidence interval) for each dataset pair for the variables:
+
+- Time at sleep onset
+- Time at midsleep
+- Time at wakeup
+- Sleep duration
+
 # Plots
 
 In the bottom part of the main app area, plots can be generated to compare the different datasets. See below for more details.
