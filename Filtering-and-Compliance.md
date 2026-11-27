@@ -94,13 +94,13 @@ This requires the `session_id` column of the epoch data to be set to match with 
 
 </details>
 
-## Compliance tab
+## Duplicate sessions tab (previously "Compliance")
 
-The goal of the compliance section is to check if there are "duplicate sessions" in the data, i.e. multiple sessions on the same night for the same subject. If there are duplicate sessions with the current filtering parameters, the "Compliance" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
+The goal of the duplicate sessions tab is to check if there are multiple sessions on the same night for the same subject. If there are duplicate sessions with the current filtering parameters, the "Duplicate sessions" tab will be displayed in red. Clicking on the tab displays all duplicated sessions.
 
 ![Compliance table with no filters applied on the data](./resources/Compliance_no_filter.png)
 
-The Compliance table contains the following columns:
+The Duplicate sessions table contains the following columns:
 
 - id: the session ID
 - subject_id: the subject ID
@@ -115,14 +115,14 @@ The Compliance table contains the following columns:
 - time_in_bed_h: the time spent in bed during the session, in hours
 - annotation: any manual annotations on the session
 
-Non-complying sessions can be downloaded in .csv format by clicking the "Download" button under the table (this will download the complete session information for non-complying sessions with all columns included).
+Duplicate sessions can be downloaded in .csv format by clicking the "Download" button under the table (this will download the complete session information for duplicate sessions with all columns included).
 
-The Compliance table will be automatically updated when filters are applied. Once all duplicates have been removed, the tab title will no longer be red, and the table will be replaced by the mention "There are no duplicate sessions on the same night".
+The Duplicate sessions table will be automatically updated when filters are applied. Once all duplicates have been removed, the tab title will no longer be red, and the table will be replaced by the mention "There are no duplicate sessions on the same night".
 
-Note that the compliance table is for information only. The presence of duplicate sessions will not prevent figure generation or data export.
+Note that the Duplicate sessions table is for information only. The presence of duplicate sessions will not prevent figure generation or data export.
 
 <details>
-<summary><b>Displaying the compliance table in scripts</b></summary>
+<summary><b>Displaying the Duplicate sessions table in scripts</b></summary>
 
 ```r
 compliance_table <- get_non_complying_sessions(sessions)
@@ -130,9 +130,9 @@ compliance_table <- get_non_complying_sessions(sessions)
 
 </details>
 
-## Filtering tab
+## Removed sessions tab
 
-The filtering tab lets users keep track of the sessions removed by the filtering process.
+The Removed sessions tab lets users keep track of the sessions removed by the filtering process.
 
 ![Filtering tab with 3 sessions removed](./resources/Filtering_table.png)
 
@@ -141,7 +141,7 @@ The `filters` column shows which filters resulted in a particular session being 
 All removed sessions can be downloaded in .csv format using the "Download" button under the table (this will download the complete sessions information for removed sessions with all columns included).
 
 <details>
-<summary><b>Displaying the filtering table in scripts</b></summary>
+<summary><b>Displaying the Removed sessions table in scripts</b></summary>
 
 ```r
 filtered_sessions <- set_session_start_time_range(example_sessions, "22:00", "06:00")
