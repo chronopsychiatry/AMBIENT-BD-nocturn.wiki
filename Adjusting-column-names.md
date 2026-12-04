@@ -4,7 +4,34 @@ When a column name is recognised, it will be used to create a new column under t
 
 Note that when columns contain a numerical value representing a length of time, the assumed unit is **seconds**. The conversion to seconds is done automatically for some input types (e.g. GGIR).
 
-## nocturn app
+If a required column is not present, but the necessary data is available, the column will be created upon data import. Setting a column name manually always takes precedence over the automatic calculation.
+
+## Columns created upon import (if missing)
+
+The tables below show columns that can be created upon data import if the required columns are present, as well as the method used for the calculation.
+
+### Sessions
+
+| Column              | Required                            | Method                                                                                                                                       |
+|---------------------|-------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| id                  | None                                | Numbers sessions consecutively, in the order they appear in the table (1, 2, 3...)                                                           |
+| night               | session_start                       | Applies `group_sessions_by_night()`                                                                                                          |
+| time_at_sleep_onset | session_start, sleep_onset_latency  | time_at_sleep_onset = session_start + sleep_onset_latency                                                                                    |
+| sleep_onset_latency | session_start, time_at_sleep_onset  | Time difference between session_start and time_at_sleep_onset                                                                                |
+| time_in_bed         | session_start, session_end          | Time difference between session_start and session_end                                                                                        |
+| sleep_period        | time_at_sleep_onset, time_at_wakeup | Time difference between time_at_sleep_onset and time_at_wakeup. **Does not take into account awake periods between sleep onset and wakeup.** |
+| time_at_midsleep    | time_at_sleep_onset, sleep_period   | time_at_midsleep = time_at_sleep_onset + (sleep_period / 2)                                                                                  |
+| is_workday          | night                               | Work-free nights are those that start on Friday or Saturday. Other nights are considered work nights.                                        |
+
+### Epochs
+
+| Column | Required  | Method                            |
+|--------|-----------|-----------------------------------|
+| night  | timestamp | Applies `group_epochs_by_night()` |
+
+## Setting custom column names
+
+### nocturn app
 
 Column names can be changed in the app after loading a csv file, using the "Set Column Names" buttons.
 
@@ -16,7 +43,7 @@ This will open a menu with drop-down menus for each column name. Select appropri
 
 Once you have made changes, scroll down and click on "Save". Alternatively, click on "Cancel" to discard changes, or "Reset" to come back to the original values.
 
-## nocturn functions
+### nocturn functions
 
 List of column names used in nocturn functions:
 
